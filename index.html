@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Compressor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Video Compressor</h1>
+      <p class="tagline">Compress videos in your browser — no uploads, no installs</p>
+    </header>
+
+    <main class="main">
+      <section class="card upload-card">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept="video/*" hidden />
+          <span class="dropzone-icon" aria-hidden="true">📁</span>
+          <span class="dropzone-text">Choose a video or drag it here</span>
+          <span class="dropzone-hint">MP4, WebM, MOV, and more</span>
+        </label>
+        <p class="file-name" id="fileName" aria-live="polite"></p>
+      </section>
+
+      <section class="card options-card" id="optionsCard" hidden>
+        <h2>Compression</h2>
+        <div class="options">
+          <label class="option">
+            <span class="option-label">Quality</span>
+            <select id="quality">
+              <option value="high">High (larger file)</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low (smaller file)</option>
+            </select>
+          </label>
+          <label class="option">
+            <span class="option-label">Output format</span>
+            <select id="format">
+              <option value="mp4" selected>MP4 (H.264)</option>
+              <option value="webm">WebM (VP9)</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="compressBtn" disabled>
+            Compress video
+          </button>
+          <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+      </section>
+
+      <section class="card progress-card" id="progressCard" hidden>
+        <h2>Compressing…</h2>
+        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">0%</p>
+        <p class="progress-log" id="progressLog" aria-live="polite"></p>
+      </section>
+
+      <section class="card result-card" id="resultCard" hidden>
+        <h2>Done</h2>
+        <div class="result-stats" id="resultStats"></div>
+        <div class="actions">
+          <a class="btn btn-primary" id="downloadBtn" download>Download compressed video</a>
+          <button type="button" class="btn btn-secondary" id="compressAnotherBtn">Compress another</button>
+        </div>
+      </section>
+
+      <section class="card load-card" id="loadCard">
+        <p>FFmpeg runs entirely in your browser. Load it once to enable compression.</p>
+        <button type="button" class="btn btn-primary" id="loadFfmpegBtn">Load FFmpeg (~31 MB)</button>
+        <p class="load-status" id="loadStatus" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Processing happens on your device. Your video is never sent to any server.</p>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
